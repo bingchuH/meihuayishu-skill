@@ -8,7 +8,7 @@
 - 大模型只负责结合问题语境做最后解读，不手算、不臆造本卦/变卦/体用。
 
 数据依赖：
-- data/yijing64_clean.json：清洗后的 64 卦资料。
+- data/yijing64.json：清洗后的 64 卦资料。
 - scripts/solar_to_lunar.py：公历转农历与干支。
 """
 from __future__ import annotations
@@ -34,7 +34,7 @@ except ImportError:  # pragma: no cover
     from scripts.solar_to_lunar import solar_to_lunar  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_YIJING_PATH = ROOT / "data" / "yijing64_clean.json"
+DEFAULT_YIJING_PATH = ROOT / "data" / "yijing64.json"
 DEFAULT_TZ = os.environ.get("MEIHUA_TZ", "Asia/Singapore")
 
 # ---------------------------------------------------------------------------
@@ -88,7 +88,7 @@ DIRECTION_GUA = {
 }
 DIRECTION_BY_GUA = {v: k for k, v in DIRECTION_GUA.items() if not k.endswith("方")}
 
-# 核心类象：只放高频解读所需，避免上下文过大。完整 64 卦解释从 yijing64_clean.json 按需摘取。
+# 核心类象：只放高频解读所需，避免上下文过大。完整 64 卦解释从 yijing64.json 按需摘取。
 CORE_SYMBOLS: Dict[str, Dict[str, List[str]]] = {
     "乾": {
         "nature": ["天", "刚健", "主动", "高亢"],

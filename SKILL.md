@@ -19,7 +19,7 @@ description: Use this skill when the user asks for 梅花易数, 观梅数, 起�
 - 体用判定：动卦为用，静卦为体。
 - 五行生克、体用关系、互卦/变卦对体关系。
 - 农历转换与时辰地支，支持 1900-2049 年。
-- 从 `data/yijing64_clean.json` 中提取本卦、动爻、变卦摘要。
+- 从 `data/yijing64.json` 中提取本卦、动爻、变卦摘要。
 - 生成可直接给大模型解读的 `llm_context`。
 
 模型负责：
@@ -31,8 +31,7 @@ description: Use this skill when the user asks for 梅花易数, 观梅数, 起�
 ## 文件说明
 - `scripts/meihua_engine.py`：确定性测算引擎。
 - `scripts/solar_to_lunar.py`：公历转农历与干支。
-- `data/yijing64_clean.json`：清洗好的 64 卦资料。
-- `examples/sample_guamei.json`：观梅占同款年月日时起卦示例。
+- `data/yijing64.json`：清洗好的 64 卦资料。
 
 ## 基本命令
 所有命令都在 skill 根目录执行。
